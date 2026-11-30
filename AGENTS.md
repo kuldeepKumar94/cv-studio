@@ -5,8 +5,8 @@ CV Studio is one self-contained `index.html` (HTML, CSS, vanilla JS). Keep it de
 The owner is a Belgium-based full-stack developer (.NET, React, TypeScript, Azure). The CV targets the Belgian market.
 
 ## Rules
-- Never invent facts, dates, employers or metrics. Mark gaps as `[placeholder]`; the checks panel flags them.
-- Keep the data model in `draft()` as the single source of truth. Preview, checks and backup all read the state object `S`.
+- Never invent facts, dates, employers or metrics. Mark gaps as `[placeholder]`. (The checks panel that flagged them was removed in the inline editor; see backlog item 8.)
+- Keep the data model in `draft()` as the single source of truth. The page and backup read the state object `S`. Contact and links live in `S.ct` (a list of HTML strings).
 - Wrap every localStorage access in try/catch.
 - After any change, test: edit a field, reload, print preview (no blank pages, 2 pages max), dark mode, mobile width.
 - Keep the print CSS free of grid layouts; grid fragmentation caused blank pages.
@@ -20,3 +20,4 @@ The owner is a Belgium-based full-stack developer (.NET, React, TypeScript, Azur
 5. Multiple CV versions (EN/NL, one-page, per application) stored as named JSON files.
 6. Export to .docx and plain text for ATS upload.
 7. Improve checks: date overlaps, gaps over 3 months, bullets without verbs or numbers, ATS keyword coverage.
+8. Bring back the checks panel for the inline editor (placeholders, typos, duplicate skills, thin bullets).
