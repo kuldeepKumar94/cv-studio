@@ -21,3 +21,4 @@ The owner is a Belgium-based full-stack developer (.NET, React, TypeScript, Azur
 6. Export to .docx and plain text for ATS upload.
 7. Improve checks: date overlaps, gaps over 3 months, bullets without verbs or numbers, ATS keyword coverage.
 8. Bring back the checks panel for the inline editor (placeholders, typos, duplicate skills, thin bullets).
+9. Tailor to job runs only where `window.claude` exists (published artifact). Keep the copy-prompt fallback working for local and GitHub Pages copies, and keep the no-invented-facts rules in `RULES`.

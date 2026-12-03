@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CV Studio – Kuldeep Kumar</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Inter:wght@400;600;700&family=Roboto:wght@400;500;700&family=Lato:wght@400;700&family=Open+Sans:wght@400;600;700&family=Poppins:wght@400;600;700&family=Merriweather:wght@400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef1f7;--panel:#fff;--ink:#1c2233;--mute:#5d6680;--line:#d8deec;--tb:#3d4a63;--g:#52e5c2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151f;--panel:#1b2030;--ink:#e7eaf5;--mute:#98a1bd;--line:#2d3550}}
@@ -29,6 +29,10 @@ button.on{outline:2px solid #3b5bc4}
 .paper [contenteditable]:focus{border-bottom-color:var(--a)}
 .paper [contenteditable]:empty:before{content:attr(data-ph);color:#9aa1b3}
 .paper a{color:var(--a)}
+.jr{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;margin:6px 0;font-size:13px}.jr h4{margin:8px 0 4px}.tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1px 8px;margin:2px;font-size:12px}.tag.g{border-color:#d9822b}.sg{border-top:1px solid var(--line);padding:6px 0}.sg small,.jr small{color:var(--mute)}
+select{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 6px;max-width:150px}
+.paper{font-family:var(--fb,Figtree,system-ui,-apple-system,"Segoe UI",sans-serif)}.nm,.hl,h3,.jt{font-family:var(--fh,inherit)}
+.hd{display:flex;gap:18px;align-items:center}.hdt{flex:1;min-width:0}.pw{position:relative;flex:none}.ph{width:96px;height:96px;object-fit:cover;border-radius:50%;display:block;border:2px solid #fff;box-shadow:0 0 0 1px #d8deec}.ph.sq{border-radius:6px}.ph0{width:96px;height:96px;flex:none;border:2px dashed #9aa1b3;border-radius:50%;display:grid;place-content:center;gap:2px;text-align:center;font-size:11px;color:#5d6680;background:#f4f6fb;cursor:pointer}.ph0 b{font-size:22px;line-height:1}.ph0:hover{border-color:var(--a);color:var(--a)}.ph0.sq{border-radius:10px}.t-modern .ph0{border-color:#fff;color:#fff;background:#ffffff26}.ctl2{position:absolute;left:0;right:0;bottom:0;display:none;gap:3px;justify-content:center}.pw:hover .ctl2{display:flex}
 .nm{font-size:30px;font-weight:700;color:var(--a);line-height:1.15}
 .hl{font-weight:600;font-size:15px;margin:2px 0}
 .ct{color:#5d6680;font-size:12px}.ct i{font-style:normal;margin:0 6px}
@@ -38,7 +42,7 @@ h3{font-size:13px;color:var(--a);border-bottom:2px solid var(--a);margin:16px 0 
 @media(max-width:760px){.cvg{grid-template-columns:1fr}.paper{padding:20px 16px}}
 .job{position:relative;margin-top:12px}
 .jt{font-weight:700;font-size:14px}.je{font-size:13px}.jm{color:#5d6680;font-size:12px}
-.ctl{position:absolute;right:0;top:0;display:none;gap:3px}.job:hover>.ctl{display:flex}
+.ctl{position:absolute;right:0;top:0;display:none;gap:3px}.job:hover>.ctl,.xs:hover>.ctl{display:flex}.xs{position:relative}
 .ctl button,.x{font-size:11px;padding:1px 6px;background:#fff;color:#1c2233;border-color:#d8deec}
 .job h4{margin:8px 0 2px;font-size:12px;color:#2f8a63}
 ul{margin:3px 0 6px;padding-left:18px}li{margin:2px 0}li::marker{color:#2f8a63}
@@ -54,33 +58,42 @@ li .x,.sk .x,.ci .x{opacity:0;position:absolute;right:0;top:0;line-height:1.2}.c
 .t-modern .hd{background:var(--a);color:#fff;margin:-34px -38px 8px;padding:26px 38px}
 .t-modern .nm,.t-modern .ct,.t-modern .hd a{color:#fff}
 .t-modern h3{border:0;border-left:4px solid var(--a);padding-left:8px}
-.t-min{font-family:Georgia,"Times New Roman",serif}
+.t-min{--fb:Georgia,"Times New Roman",serif}
 .t-min .hd{text-align:center}.t-min .nm{color:#111}
 .t-min h3{color:#111;border-bottom:1px solid #111}
-.t-min .cvg{grid-template-columns:1fr}
+
+.t-be::before{content:"";display:block;height:9px;margin:-34px -38px 22px;background:linear-gradient(90deg,#000 33.33%,#fdda24 33.33% 66.66%,#ef3340 66.66%);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.t-be .nm,.t-be h3,.t-be .job h4{color:#000}.t-be h3{border-bottom:3px solid #fdda24}.t-be .jm{color:#c0202b}.t-be li::marker{color:#ef3340}
+@media(min-width:761px){.t-be .cvg{grid-template-columns:1fr 1.7fr}.t-be .cvg>div:first-child{order:2}}
 @media print{
  html,body{background:#fff;margin:0;padding:0}
- .ui,.top,#bk,.hint,#tb{display:none!important}
- .paper{border:0;margin:0;padding:0;max-width:none;font-size:11.5px}
- .t-modern .hd{margin:0 0 8px;padding:14px 18px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ui,.top,#bk,#gp,.hint,#tb{display:none!important}
+ .paper{border:0;margin:0;padding:10mm 11mm;max-width:none;font-size:11.5px}
+ .paper.p1{font-size:9.6px;line-height:1.35}.p1 .nm{font-size:24px}.p1 .hl{font-size:12px;margin:1px 0}.p1 h3{margin:9px 0 4px}.p1 .job{margin-top:7px}.p1 .jt{font-size:11px}.p1 li{margin:1px 0}.p1 .job h4{margin:5px 0 1px}.p1 .sk b{margin-top:4px}.p1 ul{margin:2px 0 4px}.p1 .ph{width:76px;height:76px}
+ .t-modern .hd{margin:-10mm -11mm 8px;padding:10mm 11mm 5mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .paper [contenteditable]{border:0!important}
  .paper [contenteditable]:empty:before{content:""}
  .cvg{display:block}.cvg:after{content:"";display:table;clear:both}
- .t-classic .cvg>div:first-child,.t-modern .cvg>div:first-child{float:left;width:63%}
- .t-classic .cvg>div:last-child,.t-modern .cvg>div:last-child{float:right;width:34%}
+ .t-classic .cvg>div:first-child,.t-modern .cvg>div:first-child,.t-min .cvg>div:first-child{float:left;width:63%}
+ .t-classic .cvg>div:last-child,.t-modern .cvg>div:last-child,.t-min .cvg>div:last-child{float:right;width:34%}
+ .t-be .cvg>div:first-child{float:right;width:63%}.t-be .cvg>div:last-child{float:left;width:34%}.t-be::before{margin:-10mm -11mm 5mm}
+ li:has(>[data-p]:empty){display:none}
  .jt,.jm,.je{break-after:avoid}li{break-inside:avoid}
- @page{size:A4;margin:12mm}
+ @page{size:A4;margin:0}
 }
 </style>
 </head>
 <body>
 <div class="top ui">
  <b>CV Studio</b>
- <span id="tpls"></span><span id="accs" style="display:flex;gap:4px"></span>
+ <span id="tpls"></span><span id="accs" style="display:flex;gap:4px"></span><select id="fh"></select><select id="fb"></select>
  <span class="sp"></span>
- <button id="bkb">Backup</button><button id="reset">Reset</button><button class="pri" id="print">Download PDF</button>
+ <button id="dl">Save HTML</button><button id="gh">Copy HTML</button><button id="pg">Print: 1 page</button><button id="lib">Import LinkedIn</button><button id="jb">Tailor to job</button><select id="xsel"></select><button id="bkb">Backup</button><button id="reset">Reset</button><button class="pri" id="print">Download PDF</button>
 </div>
 <div id="bk" class="ui"><p class="hint" style="padding:0;margin:0 0 6px">Copy this text to save your CV data, or paste saved data and apply it.</p><textarea id="data"></textarea><button id="apply">Apply pasted data</button></div>
+<div id="jp" class="ui" style="display:none;max-width:860px;margin:10px auto 0;padding:0 14px"><p class="hint" style="padding:0;margin:0 0 6px">Paste a job description. Claude compares it with your CV, lists matches and gaps, and suggests rewording for your headline, summary and bullets using only facts already on your CV. You choose what to apply. This uses your own Claude account and only works on the published page inside Claude. Elsewhere, use “Show prompt to copy” and paste it into a Claude chat.</p><textarea id="jd" placeholder="Paste the job description here" style="width:100%;min-height:110px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px;font:13px system-ui,sans-serif"></textarea><div style="display:flex;gap:6px;margin:6px 0"><button class="pri" id="jchk">Check match</button><button id="jcp">Show prompt to copy</button></div><div id="jr"></div><div id="jc"></div><div style="display:flex;gap:6px;margin-top:6px"><input type="text" id="jq" placeholder="Ask about this job, e.g. Rewrite my summary for this role" style="flex:1;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px;font:13px system-ui,sans-serif"><button id="jask">Ask</button></div><textarea id="jt" readonly style="display:none;width:100%;min-height:120px;margin-top:6px;font:12px monospace"></textarea></div>
+<div id="lp" class="ui" style="display:none;max-width:860px;margin:10px auto 0;padding:0 14px"><p class="hint" style="padding:0;margin:0 0 6px">LinkedIn can’t be read directly, because it needs your login. Download your own data instead: LinkedIn → Settings &amp; Privacy → Data privacy → Get a copy of your data → tick Positions, Skills, Education, Certifications, Languages and Profile (or the full archive). Unzip it, then select those CSV files below (you can pick several at once). New items are added to your CV and nothing you already wrote is overwritten.</p><input type="file" id="lf" accept=".csv" multiple><label style="display:block;margin:6px 0"><input type="checkbox" id="lh"> Also replace my headline and summary with the LinkedIn ones (Profile.csv)</label><pre id="lo" style="white-space:pre-wrap;font:12px/1.4 monospace;margin:6px 0 0"></pre></div>
+<div id="gp" class="ui" style="display:none;max-width:860px;margin:10px auto 0;padding:0 14px"><p class="hint" style="padding:0;margin:0 0 6px">Click in the box, press Ctrl+A then Ctrl+C, paste into Notepad and save it as CV.html (set the type to All files). Double-click the file, then choose Save as PDF.</p><textarea id="gt" readonly style="width:100%;min-height:120px;font:12px monospace"></textarea></div>
 <p class="hint ui">Click any text on the CV to edit it. Select text for bold, italic, underline, sub/superscript and links. Use “Add” under the header to add more links or contact details. Download PDF opens your browser’s print dialog: choose “Save as PDF”. If it is blocked, open this page in its own browser tab.</p>
 <div class="paper t-classic" id="cv"></div>
 <div id="tb" class="ui">
@@ -89,13 +102,13 @@ li .x,.sk .x,.ci .x{opacity:0;position:absolute;right:0;top:0;line-height:1.2}.c
 </div>
 <script>
 "use strict";
-var KEY="cvstudio2-kuldeep",ACC=["#3b5bc4","#0f7b6c","#b4452f","#6b3fa0","#1c2233"],TPL=[["classic","Classic"],["modern","Modern"],["min","Minimal"]];
+var KEY="cvstudio2-kuldeep",ACC=["#3b5bc4","#0f7b6c","#b4452f","#6b3fa0","#1c2233"],TPL=[["classic","Classic"],["modern","Modern"],["min","Minimal"],["be","Belgium"]];
 function L(t){return t.split("\n")}
 function draft(){return{
  name:"Kuldeep Kumar",headline:"AI-Augmented Full-Stack Engineer | React, TypeScript &amp; C#/.NET | Azure | Agentic AI",
  ct:["Jette, Brussels, Belgium","kuldeep94sharma@outlook.com","+32 465 55 71 63","linkedin.com/in/kuldeepkumar-9a127676","github.com/Kuldeep-Kumar-Sharma"],
  summary:"AI-augmented full-stack engineer with 10+ years of experience building enterprise web applications and back-end systems, specialising in C#/.NET, React and TypeScript. Working in Belgium since 2020 across travel, rail, telecom and industrial clients. Builds with AI coding assistants and agents (GitHub Copilot, Claude, MCP) and is focused on AI-assisted engineering workflows. Belgian, unlimited work permit.",
- tpl:"classic",acc:ACC[0],
+ tpl:"classic",acc:ACC[0],xs:[],
  jobs:[
  {t:"Full-Stack Developer",e:"TMC – client: Atlas Copco",d:"12/2025 – 10/2026",p:"Zaventem / Wilrijk, Belgium",b:["Built and maintained Web APIs and modernised back-end systems on .NET 8 and 10 (C#, NuGet packages) for internal tooling used by controllers.","Developed the React 18/19 front end for the new tooling system and released it with stakeholders.","Improved performance of existing tools; took part in Scrum, technical HLD, release management and PI Planning.","[Add a measurable result, e.g. load time reduced by X%, number of users]"]},
  {t:"Full-Stack Engineer",e:"SANDT – client: Amadeus R&amp;D",d:"07/2024 – 11/2025",p:"Berchem, Belgium",b:["Developed and maintained Web APIs and modernised back-end systems on .NET 6 and 8 for travel-industry products; supported Angular front-end work.","Built web-scraping services that improved travel data; wrote technical HLD for new solutions.","After the assignment ended (05/2025), built internal MVPs as a single developer and explored AI-assisted development.","[Add a measurable result]"]},
@@ -109,6 +122,7 @@ function draft(){return{
  interests:"Storytelling, travelling, reading, running"}}
 var S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.jobs)S=draft();
+if(!S.xs)S.xs=[];
 if(!S.ct){S.ct=[S.location,S.email,S.phone,S.linkedin,S.github].filter(Boolean);
  if(S.headline==="Full-Stack Engineer | React, TypeScript &amp; C#/.NET | Azure")S.headline=draft().headline;
  S.summary=(S.summary||"").replace("Full-stack engineer with 10+ years","AI-augmented full-stack engineer with 10+ years").replace("Strong interest in applied AI and AI-assisted engineering workflows.","Builds with AI coding assistants and agents (GitHub Copilot, Claude, MCP) and is focused on AI-assisted engineering workflows.")}
@@ -124,18 +138,18 @@ var GH="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-
 function ico(t){var s=t.replace(/<[^>]*>/g,"").toLowerCase(),p=/github\.com/.test(s)?GH:/linkedin\.com/.test(s)?LI:"";return p?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>':""}
 function render(){
  var c=S.ct.map(function(v,i){return'<span class="ci">'+ico(v)+ed("ct."+i,"Link or detail")+bt("delct",i,0,"✕")+'</span>'}).join("<i>|</i>");
- var h='<div class="hd">'+ed("name","Your name","nm","div")+ed("headline","Headline","hl","div")+'<div class="ct">'+c+'</div>'+add("addct",0,1)+'</div>'+ed("summary","Short professional summary","sm2","div")+'<div class="cvg"><div><h3>Work experience</h3>'+add("addjob");
+ var h='<div class="hd"><div class="hdt">'+ed("name","Your name","nm","div")+ed("headline","Headline","hl","div")+'<div class="ct">'+c+'</div>'+add("addct",0,1)+'</div>'+photo()+'</div>'+ed("summary","Short professional summary","sm2","div")+'<div class="cvg"><div><h3>Work experience</h3>'+add("addjob");
  S.jobs.forEach(function(x,i){var p="jobs."+i+".";
   h+='<div class="job"><span class="ctl ui">'+bt("up",i,0,"↑")+bt("down",i,0,"↓")+bt("deljob",i,0,"Delete")+'</span>'+ed(p+"t","Job title","jt","div")+ed(p+"e","Employer","je","div")+'<div class="jm">'+ed(p+"d","MM/YYYY – MM/YYYY")+' · '+ed(p+"p","Place")+'</div><h4>Achievements / Tasks</h4><ul>';
   x.b.forEach(function(_,j){h+='<li>'+ed(p+"b."+j,"Accomplishment / Task")+bt("delb",i,j,"✕")+'</li>'});
   h+='</ul>'+add("addb",i,1)+'</div>'});
- h+='</div><div><h3>Skills</h3>';
+ h+=xsec("main")+'</div><div><h3>Skills</h3>';
  S.sk.forEach(function(_,i){h+='<div class="sk">'+ed("sk."+i+".g","Group","","b")+bt("delsk",i,0,"✕")+ed("sk."+i+".i","Skills, separated by commas","","div")+'</div>'});
- h+=add("addsk",0,1)+list("lang","Languages","Language: level")+list("certs","Certifications","Certification")+list("edu","Education","Degree, school (years)")+'<h3>Interests</h3>'+ed("interests","Interests","","div")+'</div></div>';
+ h+=add("addsk",0,1)+list("lang","Languages","Language: level")+list("certs","Certifications","Certification")+list("edu","Education","Degree, school (years)")+'<h3>Interests</h3>'+ed("interests","Interests","","div")+xsec("side")+'</div></div>';
  $("cv").innerHTML=h;
 }
 function style(){
- $("cv").className="paper t-"+S.tpl;$("cv").style.setProperty("--a",S.acc);
+ $("cv").className="paper t-"+S.tpl+" "+(S.pg==="p2"?"p2":"p1");["fh","fb"].forEach(function(id){var v=S[id]||"";$(id).value=v;if(v)$("cv").style.setProperty("--"+id,stack(v));else $("cv").style.removeProperty("--"+id)});$("pg").textContent="Print: "+(S.pg==="p2"?"2 pages":"1 page");$("cv").style.setProperty("--a",S.acc);
  Array.prototype.forEach.call(document.querySelectorAll("[data-t]"),function(b){b.className=b.dataset.t==S.tpl?"on":""});
  Array.prototype.forEach.call(document.querySelectorAll(".sw"),function(b){b.className="sw"+(b.dataset.c==S.acc?" on":"")});
 }
@@ -176,8 +190,99 @@ document.addEventListener("selectionchange",function(){
 });
 $("bkb").onclick=function(){var b=$("bk");b.style.display=b.style.display==="block"?"none":"block"};
 $("reset").onclick=function(){if(confirm("Replace everything with the original draft?")){S=draft();save();render();style()}};
-$("apply").onclick=function(){try{var d=JSON.parse($("data").value);if(!d.jobs||!d.sk)throw 0;S=d;save();render();style()}catch(e){alert("That text is not valid CV data. Paste the full backup text.")}};
-$("print").onclick=function(){try{window.print()}catch(e){alert("Printing is blocked here. Open the page in its own tab and try again.")}};
+$("apply").onclick=function(){try{var d=JSON.parse($("data").value);if(!d.jobs||!d.sk)throw 0;S=d;S.xs=S.xs||[];save();render();style()}catch(e){alert("That text is not valid CV data. Paste the full backup text.")}};
+$("print").onclick=function(){var fr=false;try{fr=window.top!==window.self}catch(e){fr=true}if(fr){alert("Printing is blocked inside this preview. Click “Save HTML”, open the saved file (it opens the print dialog by itself), then choose Save as PDF. Or open this page in its own browser tab.");return}try{window.print()}catch(e){alert("Printing is blocked here. Open the page in its own tab and try again.")}};
+function lkf(t){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)?"mailto:"+t:/^(https?:\/\/|www\.)|^[\w-]+(\.[\w-]+)+\/\S*$/.test(t)?(/^https?:/.test(t)?t:"https://"+t):""}
+function cvHtml(){
+ var c=$("cv").cloneNode(true),f=Array.prototype.forEach;
+ f.call(c.querySelectorAll(".ui"),function(n){n.remove()});
+ f.call(c.querySelectorAll("[contenteditable]"),function(n){var h=lkf(n.textContent.trim());n.removeAttribute("contenteditable");n.removeAttribute("data-p");n.removeAttribute("data-ph");n.removeAttribute("spellcheck");if(h&&n.parentNode.className==="ci"&&!n.querySelector("a"))n.innerHTML='<a href="'+h+'">'+n.innerHTML+'</a>'});
+ f.call(c.querySelectorAll("li"),function(n){if(!n.textContent.trim())n.remove()});
+ return'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+(S.name||"CV").replace(/<[^>]*>/g,"")+' – CV</title><link href="'+document.querySelector("link[rel=stylesheet]").href+'" rel="stylesheet"><style>'+document.querySelector("style").textContent+'</style></head><body>'+c.outerHTML+'<script>addEventListener("load",function(){setTimeout(function(){print()},500)})<\/script></body></html>'}
+function csv(t){var r=[],row=[],f="",q=false,i=0,c;t=t.replace(/^\uFEFF/,"");
+ for(;i<t.length;i++){c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);f="";if(row.length>1||row[0])r.push(row);row=[]}else f+=c}
+ if(f||row.length){row.push(f);r.push(row)}
+ var h=(r.shift()||[]).map(function(x){return x.trim()});
+ return r.map(function(a){var o={};h.forEach(function(k,j){o[k]=(a[j]||"").trim()});return o})}
+function esc(s){return(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+var MO={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function yr(s){var m=(s||"").match(/\d{4}/);return m?m[0]:""}
+function ld(s){var m=(s||"").match(/([A-Za-z]{3})[a-z]*\.?\s+(\d{4})/),n=m&&MO[m[1].toLowerCase()];return n?("0"+n).slice(-2)+"/"+m[2]:yr(s)}
+function txt(h){return(h||"").replace(/<[^>]*>/g,"").toLowerCase()}
+function has(a,t){t=t.toLowerCase();return a.some(function(x){var y=txt(x);return y&&(y.indexOf(t)>-1||(y.length>3&&t.indexOf(y)>-1))})}
+function imp(n,R,log){
+ var rep=$("lh").checked,k=0;
+ if(/profile\.csv$/.test(n)){var p=R[0]||{};
+  if(rep&&p.Headline){S.headline=esc(p.Headline);log.push("Headline replaced")}
+  if(rep&&p.Summary){S.summary=esc(p.Summary);log.push("Summary replaced")}
+  if(!rep)log.push("Profile.csv read. Tick the box above and select it again to replace headline and summary.")}
+ else if(/positions\.csv$/.test(n)){R.forEach(function(r){var co=r["Company Name"],ti=r.Title;if(!co&&!ti)return;
+   if(co&&S.jobs.some(function(j){var e=txt(j.e);return e.indexOf(co.toLowerCase())>-1||(e.length>2&&co.toLowerCase().indexOf(e)>-1)}))return;
+   var s=ld(r["Started On"]),b=(r.Description||"").split(/\n|\u2022/).map(function(x){return x.trim()}).filter(Boolean).map(esc);
+   S.jobs.push({t:esc(ti),e:esc(co),d:s?s+" – "+(ld(r["Finished On"])||"Present"):"",p:esc(r.Location),b:b.length?b:[""]});k++;log.push("Added job: "+ti+" at "+co+" (use ↑ ↓ to move it)")});
+   if(!k)log.push("Positions: all companies are already on your CV")}
+ else if(/skills\.csv$/.test(n)){var all=S.sk.map(function(g){return txt(g.i)}).join(", "),nw=R.map(function(r){return r.Name}).filter(function(x){return x&&all.indexOf(x.toLowerCase())<0});
+  if(nw.length){S.sk.push({g:"From LinkedIn",i:esc(nw.join(", "))});log.push("Added "+nw.length+" skills in a new group called From LinkedIn")}else log.push("Skills: nothing new")}
+ else if(/education\.csv$/.test(n)){R.forEach(function(r){var sc=r["School Name"];if(!sc||has(S.edu,sc))return;
+   var y=[yr(r["Start Date"]),yr(r["End Date"])].filter(Boolean).join("–");S.edu.push(esc([r["Degree Name"],sc].filter(Boolean).join(", ")+(y?" ("+y+")":"")));k++;log.push("Added education: "+sc)});if(!k)log.push("Education: nothing new")}
+ else if(/certifications\.csv$/.test(n)){R.forEach(function(r){var c=r.Name;if(!c||has(S.certs,c))return;S.certs.push(esc(c+(r.Authority?" – "+r.Authority:"")));k++;log.push("Added certification: "+c)});if(!k)log.push("Certifications: nothing new")}
+ else if(/languages\.csv$/.test(n)){R.forEach(function(r){var l=r.Name;if(!l||S.lang.some(function(x){return txt(x).indexOf(l.toLowerCase())===0}))return;S.lang.push(esc(l+(r.Proficiency?": "+r.Proficiency.toLowerCase().replace(/_/g," "):"")));k++;log.push("Added language: "+l)});if(!k)log.push("Languages: nothing new")}
+ else log.push("Skipped "+n+" (not used)")}
+$("lib").onclick=function(){var p=$("lp");p.style.display=p.style.display==="block"?"none":"block"};
+$("lf").onchange=function(e){var inp=e.target,fs=Array.prototype.slice.call(inp.files),log=[],done=0;if(!fs.length)return;
+ fs.forEach(function(f){var rd=new FileReader();rd.onload=function(){try{imp(f.name.toLowerCase(),csv(rd.result),log)}catch(x){log.push("Could not read "+f.name)}
+  if(++done===fs.length){save();render();style();$("lo").textContent=log.join("\n");inp.value=""}};rd.readAsText(f)})};
+var FN=["Figtree","Inter","Roboto","Lato","Open Sans","Poppins","Merriweather","Playfair Display","Georgia","Arial"],SERIF={"Merriweather":1,"Playfair Display":1,"Georgia":1};
+function stack(n){return'"'+n+'",'+(SERIF[n]?"Georgia,serif":"system-ui,sans-serif")}
+function photo(){return S.photo?'<div class="pw"><img class="ph'+(S.ps==="sq"?" sq":"")+'" src="'+S.photo+'" alt="Profile photo"><span class="ctl2 ui">'+bt("phs",0,0,"Round / square")+bt("rmph",0,0,"Remove")+'</span></div>':'<label class="ui ph0'+(S.ps==="sq"?" sq":"")+'" title="Add a photo"><b>📷</b>Add photo<input type="file" id="pf" accept="image/*" hidden></label>'}
+A.rmph=function(){delete S.photo};A.phs=function(){S.ps=S.ps==="sq"?"round":"sq"};
+["fh","fb"].forEach(function(id){var s=$(id),l=id==="fh"?"Heading":"Body";s.title=l+" font";s.innerHTML='<option value="">'+l+': template default</option>'+FN.map(function(n){return'<option value="'+n+'">'+l+': '+n+'</option>'}).join("");s.onchange=function(){S[id]=s.value;save();style()}});
+document.addEventListener("change",function(e){var f=e.target.id==="pf"&&e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=320;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,320,320);S.photo=c.toDataURL("image/jpeg",0.85);save();render()};im.onerror=function(){alert("That file could not be read as an image.")};im.src=rd.result};rd.readAsDataURL(f)});
+var SM=null,LAST=null,CH=[];
+if(window.claude&&window.claude.use){window.claude.use("sample").then(function(s){SM=s}).catch(function(){})}
+function plain(h){return(h||"").replace(/<[^>]*>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">")}
+function cvText(){var t="HEADLINE: "+plain(S.headline)+"\nSUMMARY: "+plain(S.summary)+"\nEXPERIENCE:\n";
+ S.jobs.forEach(function(j,i){t+="["+i+"] "+plain(j.t)+" | "+plain(j.e)+" | "+plain(j.d)+"\n";j.b.forEach(function(b,k){if(plain(b).trim())t+="   ("+k+") "+plain(b)+"\n"})});
+ t+="SKILLS:\n"+S.sk.map(function(g){return plain(g.g)+": "+plain(g.i)}).join("\n");
+S.xs.forEach(function(x){t+="\n"+plain(x.t).toUpperCase()+": "+x.i.map(plain).join("; ")});
+ return t+"\nCERTIFICATIONS: "+S.certs.map(plain).join("; ")+"\nEDUCATION: "+S.edu.map(plain).join("; ")+"\nLANGUAGES: "+S.lang.map(plain).join("; ")}
+var RULES="Rules: never invent experience, skills, tools, employers, dates, numbers or results. Only reword or reorder facts that are already in the CV. If the job asks for something the CV does not show, list it as a gap and do not add it. Keep the CV's wording style and English spelling.";
+function ctx(){return"You are a careful CV coach.\n"+RULES+"\n\nCV:\n"+cvText()+"\n\nJOB DESCRIPTION:\n"+$("jd").value.trim()}
+var NOSM='<div class="jr">Asking Claude only works on the published page inside Claude. Use “Show prompt to copy” and paste it into a Claude chat instead.</div>';
+function tag(a,c){return(a||[]).map(function(x){return'<span class="tag '+c+'">'+esc(String(x))+'</span>'}).join("")}
+function showR(r){var h='<div class="jr"><b>Match score: '+esc(String(r.score))+' / 100</b><h4>Matched</h4>'+tag(r.matched,"")+'<h4>Gaps (not on your CV; add only if true)</h4>'+tag(r.gaps,"g")+'<p>'+esc(r.notes||"")+'</p>';
+ if(r.headline)h+='<div class="sg"><small>Headline</small><br>'+esc(r.headline)+'<br><button data-ap="headline">Apply</button></div>';
+ if(r.summary)h+='<div class="sg"><small>Summary</small><br>'+esc(r.summary)+'<br><button data-ap="summary">Apply</button></div>';
+ (r.bullets||[]).forEach(function(b,i){var j=S.jobs[b.job];if(!j||j.b[b.bullet]==null)return;h+='<div class="sg"><small>'+esc(plain(j.t))+' – '+esc(plain(j.e))+', bullet '+(b.bullet+1)+'</small><br><s>'+esc(plain(j.b[b.bullet]))+'</s><br>'+esc(b.text)+'<br><button data-ap="b" data-n="'+i+'">Apply</button></div>'});
+ $("jr").innerHTML=h+'</div>'}
+$("jb").onclick=function(){var p=$("jp");p.style.display=p.style.display==="block"?"none":"block"};
+$("jchk").onclick=function(){var b=this,o=$("jr");if(!$("jd").value.trim()){o.innerHTML='<div class="jr">Paste a job description first.</div>';return}
+ if(!SM){o.innerHTML=NOSM;return}
+ o.innerHTML='<div class="jr">Thinking…</div>';b.disabled=true;
+ SM.json(ctx()+'\n\nReturn ONLY JSON in this shape: {"score":0,"matched":["keyword"],"gaps":["requirement not shown on the CV"],"headline":"suggested headline","summary":"suggested summary, max 90 words","bullets":[{"job":0,"bullet":0,"text":"reworded bullet"}],"notes":"two sentences"}. The score is 0 to 100. Give at most 5 bullet rewrites, each for an existing job and bullet index shown above.').then(function(r){LAST=r;showR(r)}).catch(function(e){o.innerHTML='<div class="jr">'+(e&&e.code==="not_granted"?"You declined to let this page use Claude.":"Could not get an answer ("+esc(String(e&&e.code||"error"))+"). Try again in a moment.")+'</div>'}).then(function(){b.disabled=false})};
+$("jr").onclick=function(e){var b=e.target.closest("button[data-ap]");if(!b||!LAST)return;var a=b.dataset.ap,r=LAST;
+ if(a==="headline")S.headline=esc(r.headline);else if(a==="summary")S.summary=esc(r.summary);else{var x=r.bullets[+b.dataset.n];if(!x||!S.jobs[x.job])return;S.jobs[x.job].b[x.bullet]=esc(x.text)}
+ save();render();style();b.textContent="Applied";b.disabled=true};
+$("jcp").onclick=function(){var t=$("jt");if(!$("jd").value.trim()){alert("Paste a job description first.");return}
+ t.value=ctx()+"\n\nTask: 1) score the match out of 100, 2) list matched keywords and gaps, 3) suggest a better headline, summary and up to 5 reworded bullets, using only facts from the CV.";t.style.display="block";t.focus();t.select()};
+function drawChat(){$("jc").innerHTML=CH.map(function(m){return'<div class="jr"><small>'+(m.role==="user"?"You":"Claude")+'</small><br><span style="white-space:pre-wrap">'+esc(m.content)+'</span></div>'}).join("")}
+$("jq").onkeydown=function(e){if(e.key==="Enter")$("jask").click()};
+$("jask").onclick=function(){var q=$("jq").value.trim();if(!q)return;
+ if(!SM){$("jc").innerHTML=NOSM;return}
+ if(!$("jd").value.trim()){$("jc").innerHTML='<div class="jr">Paste a job description above first.</div>';return}
+ CH.push({role:"user",content:q},{role:"assistant",content:"Thinking…"});$("jq").value="";drawChat();
+ var turns=CH.slice(0,-1).map(function(m,i){return i===0?{role:"user",content:ctx()+"\n\nQuestion: "+m.content}:m});
+ SM(turns,{onText:function(x){CH[CH.length-1].content=x.text;drawChat()}}).then(function(r){CH[CH.length-1].content=r.text;drawChat()}).catch(function(e){CH.splice(-2,2);drawChat();$("jc").innerHTML+='<div class="jr">'+(e&&e.code==="not_granted"?"You declined to let this page use Claude.":"Could not get an answer ("+esc(String(e&&e.code||"error"))+").")+'</div>'})};
+function xsec(c){return S.xs.map(function(x,i){if(x.c!==c)return"";var h='<div class="xs"><span class="ctl ui">'+bt("xup",i,0,"↑")+bt("xdn",i,0,"↓")+bt("xmv",i,0,c==="main"?"→ Side":"← Main")+bt("xdel",i,0,"Delete")+'</span><h3>'+ed("xs."+i+".t","Section title")+'</h3><ul>';x.i.forEach(function(_,j){h+='<li>'+ed("xs."+i+".i."+j,"Item")+bt("xdi",i,j,"✕")+'</li>'});return h+'</ul>'+add("xai",i,1)+'</div>'}).join("")}
+A.xup=function(i){if(i>0)S.xs.splice(i-1,0,S.xs.splice(i,1)[0])};A.xdn=function(i){if(i<S.xs.length-1)S.xs.splice(i+1,0,S.xs.splice(i,1)[0])};A.xmv=function(i){S.xs[i].c=S.xs[i].c==="main"?"side":"main"};A.xdel=function(i){if(confirm("Delete this section?"))S.xs.splice(i,1)};A.xai=function(i){S.xs[i].i.push("")};A.xdi=function(i,j){S.xs[i].i.splice(j,1)};
+(function(){var s=$("xsel"),P=["Projects","Volunteering","Publications","Awards","Courses","References","Custom section"];s.title="Add a section to the CV";s.innerHTML='<option value="">+ Add section</option>'+P.map(function(p){return'<option>'+p+'</option>'}).join("");s.onchange=function(){if(!s.value)return;S.xs.push({t:s.value==="Custom section"?"":s.value,c:"main",i:[""]});s.value="";save();render();style()}})();
+$("pg").onclick=function(){S.pg=S.pg==="p2"?"p1":"p2";save();style()};
+$("gh").onclick=function(){var p=$("gp");if(p.style.display==="block"){p.style.display="none";return}$("gt").value=cvHtml();p.style.display="block";$("gt").focus();$("gt").select()};
+$("dl").onclick=function(){
+ var html=cvHtml(),fn="Kuldeep-Kumar-CV.html";
+ function fb(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download=fn;document.body.appendChild(a);a.click();a.remove()}
+ if(window.claude&&window.claude.use){window.claude.use("downloads").then(function(d){if(!d){alert("Saving files is not available in this view. Open the page in its own browser tab.");return}return d.save({filename:fn,data:html})}).catch(function(e){if(!e||e.code!=="declined")alert("The file could not be saved here. Open the page in its own browser tab and try again.")})}else fb()};
 window.addEventListener("beforeprint",function(){Array.prototype.forEach.call(document.querySelectorAll(".ci [data-p]"),function(el){if(el.querySelector("a"))return;var t=el.textContent.trim(),h=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)?"mailto:"+t:/^(https?:\/\/|www\.)|^[\w-]+(\.[\w-]+)+\/\S*$/.test(t)?(/^https?:/.test(t)?t:"https://"+t):"";if(h){el.dataset.lk=el.innerHTML;el.innerHTML='<a href="'+h+'">'+el.innerHTML+'</a>'}})});
 window.addEventListener("afterprint",function(){Array.prototype.forEach.call(document.querySelectorAll("[data-lk]"),function(el){el.innerHTML=el.dataset.lk;delete el.dataset.lk})});
 render();style();save();
