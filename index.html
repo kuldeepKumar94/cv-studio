@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CV Studio – Kuldeep Kumar</title>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Inter:wght@400;600;700&family=Roboto:wght@400;500;700&family=Lato:wght@400;700&family=Open+Sans:wght@400;600;700&family=Poppins:wght@400;600;700&family=Merriweather:wght@400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 :root{--bg:#eef1f7;--panel:#fff;--ink:#1c2233;--mute:#5d6680;--line:#d8deec;--tb:#3d4a63;--g:#52e5c2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151f;--panel:#1b2030;--ink:#e7eaf5;--mute:#98a1bd;--line:#2d3550}}
@@ -92,7 +94,8 @@ li .x,.sk .x,.ci .x{opacity:0;position:absolute;right:0;top:0;line-height:1.2}.c
 </div>
 <div id="bk" class="ui"><p class="hint" style="padding:0;margin:0 0 6px">Copy this text to save your CV data, or paste saved data and apply it.</p><textarea id="data"></textarea><button id="apply">Apply pasted data</button></div>
 <div id="jp" class="ui" style="display:none;max-width:860px;margin:10px auto 0;padding:0 14px"><p class="hint" style="padding:0;margin:0 0 6px">Paste a job description. Claude compares it with your CV, lists matches and gaps, and suggests rewording for your headline, summary and bullets using only facts already on your CV. You choose what to apply. This uses your own Claude account and only works on the published page inside Claude. Elsewhere, use “Show prompt to copy” and paste it into a Claude chat.</p><textarea id="jd" placeholder="Paste the job description here" style="width:100%;min-height:110px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px;font:13px system-ui,sans-serif"></textarea><div style="display:flex;gap:6px;margin:6px 0"><button class="pri" id="jchk">Check match</button><button id="jcp">Show prompt to copy</button></div><div id="jr"></div><div id="jc"></div><div style="display:flex;gap:6px;margin-top:6px"><input type="text" id="jq" placeholder="Ask about this job, e.g. Rewrite my summary for this role" style="flex:1;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px;font:13px system-ui,sans-serif"><button id="jask">Ask</button></div><textarea id="jt" readonly style="display:none;width:100%;min-height:120px;margin-top:6px;font:12px monospace"></textarea></div>
-<div id="lp" class="ui" style="display:none;max-width:860px;margin:10px auto 0;padding:0 14px"><p class="hint" style="padding:0;margin:0 0 6px">LinkedIn can’t be read directly, because it needs your login. Download your own data instead: LinkedIn → Settings &amp; Privacy → Data privacy → Get a copy of your data → tick Positions, Skills, Education, Certifications, Languages and Profile (or the full archive). Unzip it, then select those CSV files below (you can pick several at once). New items are added to your CV and nothing you already wrote is overwritten.</p><input type="file" id="lf" accept=".csv" multiple><label style="display:block;margin:6px 0"><input type="checkbox" id="lh"> Also replace my headline and summary with the LinkedIn ones (Profile.csv)</label><pre id="lo" style="white-space:pre-wrap;font:12px/1.4 monospace;margin:6px 0 0"></pre></div>
+<div id="lp" class="ui" style="display:none;max-width:860px;margin:10px auto 0;padding:0 14px"><p class="hint" style="padding:0;margin:0 0 6px"><b>1.</b> On LinkedIn open your own profile, then More → Save to PDF. <b>2.</b> Choose that PDF here. New jobs, education, certifications, languages and links are added to your CV and nothing you already wrote is overwritten. The PDF is read inside your browser and is not uploaded anywhere.</p><label class="pri" style="display:inline-block;padding:7px 14px;border-radius:6px;cursor:pointer;color:#fff;background:#3b5bc4">Choose LinkedIn PDF<input type="file" id="lfp" accept=".pdf,application/pdf" hidden></label>
+<details style="margin:8px 0"><summary class="hint" style="cursor:pointer">Prefer LinkedIn’s full data export instead? (.zip or .csv)</summary><p class="hint" style="margin:6px 0">LinkedIn → Settings &amp; Privacy → Data privacy → Get a copy of your data. Select the downloaded .zip as it is, or the CSV files.</p><input type="file" id="lf" accept=".csv,.zip" multiple></details><label style="display:block;margin:6px 0"><input type="checkbox" id="lh"> Also replace my headline and summary with the LinkedIn ones</label><progress id="lpr" max="100" value="0" style="display:none;width:100%;margin-top:6px"></progress><pre id="lo" style="white-space:pre-wrap;font:12px/1.4 monospace;margin:6px 0 0"></pre><details style="margin:6px 0"><summary class="hint" style="cursor:pointer">Text read from the PDF (for troubleshooting)</summary><textarea id="lx" readonly style="width:100%;min-height:120px;font:12px monospace"></textarea></details></div>
 <div id="gp" class="ui" style="display:none;max-width:860px;margin:10px auto 0;padding:0 14px"><p class="hint" style="padding:0;margin:0 0 6px">Click in the box, press Ctrl+A then Ctrl+C, paste into Notepad and save it as CV.html (set the type to All files). Double-click the file, then choose Save as PDF.</p><textarea id="gt" readonly style="width:100%;min-height:120px;font:12px monospace"></textarea></div>
 <p class="hint ui">Click any text on the CV to edit it. Select text for bold, italic, underline, sub/superscript and links. Use “Add” under the header to add more links or contact details. Download PDF opens your browser’s print dialog: choose “Save as PDF”. If it is blocked, open this page in its own browser tab.</p>
 <div class="paper t-classic" id="cv"></div>
@@ -199,6 +202,76 @@ function cvHtml(){
  f.call(c.querySelectorAll("[contenteditable]"),function(n){var h=lkf(n.textContent.trim());n.removeAttribute("contenteditable");n.removeAttribute("data-p");n.removeAttribute("data-ph");n.removeAttribute("spellcheck");if(h&&n.parentNode.className==="ci"&&!n.querySelector("a"))n.innerHTML='<a href="'+h+'">'+n.innerHTML+'</a>'});
  f.call(c.querySelectorAll("li"),function(n){if(!n.textContent.trim())n.remove()});
  return'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+(S.name||"CV").replace(/<[^>]*>/g,"")+' – CV</title><link href="'+document.querySelector("link[rel=stylesheet]").href+'" rel="stylesheet"><style>'+document.querySelector("style").textContent+'</style></head><body>'+c.outerHTML+'<script>addEventListener("load",function(){setTimeout(function(){print()},500)})<\/script></body></html>'}
+var MN=["january","february","march","april","may","june","july","august","september","october","november","december"];
+function mm(s){return("0"+(MN.indexOf(s.toLowerCase())+1)).slice(-2)}
+var DRE=/^(?:(January|February|March|April|May|June|July|August|September|October|November|December)\s)?(\d{4})\s*[-–]\s*(?:(Present)|(?:(January|February|March|April|May|June|July|August|September|October|November|December)\s)?(\d{4}))/i,
+ DUR=/^\d+\s+(years?|months?)/i,
+ HOTH=/^(honors-awards|publications|patents|courses|projects|volunteer experience|organizations|test scores|recommendations|languages|certifications|top skills|contact)$/i;
+function pdfLines(items){items.sort(function(a,b){return b.transform[5]-a.transform[5]||a.transform[4]-b.transform[4]});
+ var out=[],cur=null;items.forEach(function(it){var y=it.transform[5];if(cur&&Math.abs(cur.y-y)<=3)cur.a.push(it);else{cur={y:y,a:[it]};out.push(cur)}});
+ return out.map(function(g){g.a.sort(function(a,b){return a.transform[4]-b.transform[4]});var t="",pe=null;g.a.forEach(function(it){if(pe!==null&&it.transform[4]-pe>1.5&&!/\s$/.test(t)&&!/^\s/.test(it.str))t+=" ";t+=it.str;pe=it.transform[4]+(it.width||0)});return t.replace(/\s+/g," ").trim()}).filter(function(l){return l&&!/^Page \d+ of \d+$/.test(l)})}
+function readPdf(file,say){
+ if(!window.pdfjsLib)return Promise.reject(new Error("pdfjs"));
+ pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+ return file.arrayBuffer().then(function(buf){return pdfjsLib.getDocument({data:buf}).promise}).then(function(doc){
+  var side=[],main=[],p=Promise.resolve();
+  for(var n=1;n<=doc.numPages;n++)(function(n){p=p.then(function(){say("Reading PDF page "+n+" of "+doc.numPages+"…",10+Math.round(n/doc.numPages*55));
+   return doc.getPage(n).then(function(pg){var w=pg.getViewport({scale:1}).width;return pg.getTextContent().then(function(tc){
+    var L=[],R=[];tc.items.forEach(function(it){if(!it.str||!it.str.trim())return;(it.transform[4]<w*0.32?L:R).push(it)});
+    side.push.apply(side,pdfLines(L));main.push.apply(main,pdfLines(R))})})})})(n);
+  return p.then(function(){return{side:side,main:main}})})}
+function parseLI(D){
+ var P={name:"",headline:"",location:"",summary:"",jobs:[],edu:[],links:[],skills:[],langs:[],certs:[]},sec="top",buf={top:[],summary:[],exp:[],edu:[]};
+ D.main.forEach(function(l){var h=l.toLowerCase();
+  if(h==="summary")sec="summary";else if(h==="experience")sec="exp";else if(h==="education")sec="edu";
+  else if(sec!=="top"&&sec!=="summary"&&HOTH.test(l))sec="x";else if(buf[sec])buf[sec].push(l)});
+ var t=buf.top;P.name=t[0]||"";if(t.length>2){P.location=t[t.length-1];P.headline=t.slice(1,-1).join(" ")}else P.headline=t.slice(1).join(" ");
+ P.summary=buf.summary.join(" ");
+ var L=buf.exp,ix=[];L.forEach(function(l,i){if(DRE.test(l))ix.push(i)});
+ var grp=function(d){return DUR.test(L[d-2]||"")},st=ix.map(function(d){return grp(d)?d-3:Math.max(d-2,0)});
+ ix.forEach(function(d,k){var m=L[d].match(DRE),a=ix[k+1]!==undefined?st[k+1]:L.length,co=grp(d)?(L[d-3]||""):(L[d-2]||""),ti=L[d-1]||"",loc="",from=d+1;
+  if(L[from]&&L[from].length<70&&/,/.test(L[from])&&!/[.!?]$/.test(L[from])){loc=L[from];from++}
+  var ds=L.slice(from,Math.max(a,from)).join(" ").replace(/\s+/g," ").trim(),bl=ds?(ds.indexOf("•")>-1?ds.split(/\s*•\s*/):(ds.match(/[^.!?]+[.!?]+(\s|$)/g)||[ds])):[];
+  bl=bl.map(function(x){return x.trim()}).filter(Boolean).slice(0,6);
+  P.jobs.push({co:co,ti:ti,s:(m[1]?mm(m[1])+"/":"")+m[2],e:m[3]?"Present":(m[4]?mm(m[4])+"/":"")+m[5],loc:loc,b:bl})});
+ var E=buf.edu;E.forEach(function(l,i){var m=l.match(/\((\d{4})\s*[-–]\s*(\d{4})\)/);if(m&&i>0)P.edu.push({sc:E[i-1],dg:l.replace(/\s*·?\s*\(.*\)\s*$/,"").replace(/\s*·\s*$/,"").trim(),y:m[1]+"–"+m[2]})});
+ var sd={contact:[],skills:[],langs:[],certs:[]},sc="";
+ D.side.forEach(function(l){var h=l.toLowerCase();if(h==="contact")sc="contact";else if(h==="top skills")sc="skills";else if(h==="languages")sc="langs";else if(h==="certifications")sc="certs";else if(HOTH.test(l))sc="";else if(sc)sd[sc].push(l)});
+ var cb="";sd.contact.forEach(function(l){cb+=(cb&&!/[-\/]$/.test(cb)?" ":"")+l;if(/\)\s*$/.test(l)||/@/.test(l)||!/[-\/]$/.test(l)){var u=cb.replace(/\s*\([^)]*\)\s*$/,"").trim();P.links.push(/linkedin|github|\.com|\.be|\.io|\.net|www\./i.test(u)?u.replace(/\s+/g,""):u);cb=""}});
+ P.skills=sd.skills.slice();P.langs=sd.langs.slice();
+ sd.certs.forEach(function(l){var n=P.certs.length;if(n&&/^[a-z0-9(]/.test(l))P.certs[n-1]+=" "+l;else P.certs.push(l)});
+ return P}
+function applyLI(P,log){var rep=$("lh").checked,k=0;
+ log.push("• Found in the PDF: "+P.jobs.length+" job(s), "+P.edu.length+" education, "+P.certs.length+" certification(s), "+P.langs.length+" language(s), "+P.skills.length+" top skill(s), "+P.links.length+" link(s)");
+ if(rep&&P.headline){S.headline=esc(P.headline);log.push("Headline replaced")}
+ if(rep&&P.summary){S.summary=esc(P.summary);log.push("Summary replaced")}
+ if(!rep&&(P.headline||P.summary))log.push("• Headline and summary found. Tick the box above and choose the PDF again to replace yours.");
+ P.jobs.forEach(function(j){if(!j.co&&!j.ti)return;var co=j.co.toLowerCase();
+  if(co&&S.jobs.some(function(x){var e=txt(x.e);return e.indexOf(co)>-1||(e.length>2&&co.indexOf(e)>-1)}))return;
+  S.jobs.push({t:esc(j.ti),e:esc(j.co),d:j.s+" – "+j.e,p:esc(j.loc),b:j.b.length?j.b.map(esc):[""]});k++;log.push("Added job: "+j.ti+" at "+j.co+" (use ↑ ↓ to move it)")});
+ if(!k&&P.jobs.length)log.push("• Jobs: all companies are already on your CV");
+ P.edu.forEach(function(x){if(!x.sc||has(S.edu,x.sc))return;S.edu.push(esc(x.dg+", "+x.sc+" ("+x.y+")"));log.push("Added education: "+x.sc)});
+ P.certs.forEach(function(c){if(has(S.certs,c))return;S.certs.push(esc(c));log.push("Added certification: "+c)});
+ P.langs.forEach(function(l){var m=l.match(/^(.*?)\s*\((.*)\)\s*$/),n=m?m[1]:l;if(S.lang.some(function(x){return txt(x).indexOf(n.toLowerCase())===0}))return;S.lang.push(esc(n+(m?": "+m[2].toLowerCase():"")));log.push("Added language: "+n)});
+ var all=S.sk.map(function(g){return txt(g.i)}).join(", "),nw=P.skills.filter(function(x){return all.indexOf(x.toLowerCase())<0});
+ if(nw.length){S.sk.push({g:"From LinkedIn",i:esc(nw.join(", "))});log.push("Added "+nw.length+" skill(s) in a group called From LinkedIn")}
+ var nk=function(s){return s.toLowerCase().replace(/^https?:\/\//,"").replace(/^www\./,"")};
+ P.links.forEach(function(u){var key=nk(u);if(!key)return;if(S.ct.some(function(c){var t=nk(txt(c));return t.indexOf(key)>-1||(t.length>5&&key.indexOf(t)>-1)}))return;S.ct.push(esc(u));log.push("Added link: "+u)})}
+$("lfp").onchange=function(e){var inp=e.target,f=inp.files[0],log=[],bar=$("lpr");if(!f)return;
+ function say(t,p){if(p!=null)bar.value=p;$("lo").textContent=t+(log.length?"\n\n"+log.join("\n"):"")}
+ bar.style.display="block";say("Opening "+f.name+"…",5);$("lx").value="";
+ if(!/\.pdf$/i.test(f.name)&&f.type!=="application/pdf"){say("⚠ That is not a PDF file.",100);inp.value="";return}
+ readPdf(f,say).then(function(D){say("Finding jobs, education and skills…",75);
+  $("lx").value="SIDEBAR:\n"+D.side.join("\n")+"\n\nMAIN:\n"+D.main.join("\n");
+  if(!D.main.length&&!D.side.length)throw new Error("empty");
+  var P=parseLI(D);
+  if(!P.name&&!P.jobs.length&&!P.edu.length&&!P.skills.length)throw new Error("nolinkedin");
+  applyLI(P,log);
+  var ch=log.filter(function(x){return/^(Added|Headline replaced|Summary replaced)/.test(x)}).length;
+  save();render();style();
+  say(ch?"✔ Done: "+ch+" change(s) added to your CV. Check the result below.":"Done, but nothing new was added.",100);inp.value=""
+ }).catch(function(err){var m=String(err&&err.message||err),t=m==="pdfjs"?"⚠ The PDF reader did not load. Check your internet connection (it loads once from the web), reload the page and try again.":m==="empty"?"⚠ No text found in this PDF. It may be a scan or an image. Use the PDF from LinkedIn: More → Save to PDF.":m==="nolinkedin"?"⚠ The PDF was read, but it does not look like a LinkedIn profile PDF. Open the troubleshooting text below to see what was found.":"⚠ Could not read this PDF.";
+  say(t,100);inp.value=""})};
 function csv(t){var r=[],row=[],f="",q=false,i=0,c;t=t.replace(/^\uFEFF/,"");
  for(;i<t.length;i++){c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
   else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);f="";if(row.length>1||row[0])r.push(row);row=[]}else f+=c}
@@ -211,7 +284,11 @@ function yr(s){var m=(s||"").match(/\d{4}/);return m?m[0]:""}
 function ld(s){var m=(s||"").match(/([A-Za-z]{3})[a-z]*\.?\s+(\d{4})/),n=m&&MO[m[1].toLowerCase()];return n?("0"+n).slice(-2)+"/"+m[2]:yr(s)}
 function txt(h){return(h||"").replace(/<[^>]*>/g,"").toLowerCase()}
 function has(a,t){t=t.toLowerCase();return a.some(function(x){var y=txt(x);return y&&(y.indexOf(t)>-1||(y.length>3&&t.indexOf(y)>-1))})}
+var NEED={profile:["First Name"],positions:["Company Name","Title"],skills:["Name"],education:["School Name"],certifications:["Name"],languages:["Name"]};
 function imp(n,R,log){
+ n=n.replace(/\s*\(\d+\)(?=\.csv$)/,"");
+ var m=n.match(/(profile|positions|skills|education|certifications|languages)\.csv$/);
+ if(m){log.push("• "+n+": "+R.length+" row(s) read");if(R.length&&NEED[m[1]].some(function(c){return!(c in R[0])})){log.push("⚠ "+n+": unexpected columns ("+Object.keys(R[0]).slice(0,6).join(", ")+"). Skipped.");return}}
  var rep=$("lh").checked,k=0;
  if(/profile\.csv$/.test(n)){var p=R[0]||{};
   if(rep&&p.Headline){S.headline=esc(p.Headline);log.push("Headline replaced")}
@@ -230,9 +307,37 @@ function imp(n,R,log){
  else if(/languages\.csv$/.test(n)){R.forEach(function(r){var l=r.Name;if(!l||S.lang.some(function(x){return txt(x).indexOf(l.toLowerCase())===0}))return;S.lang.push(esc(l+(r.Proficiency?": "+r.Proficiency.toLowerCase().replace(/_/g," "):"")));k++;log.push("Added language: "+l)});if(!k)log.push("Languages: nothing new")}
  else log.push("Skipped "+n+" (not used)")}
 $("lib").onclick=function(){var p=$("lp");p.style.display=p.style.display==="block"?"none":"block"};
-$("lf").onchange=function(e){var inp=e.target,fs=Array.prototype.slice.call(inp.files),log=[],done=0;if(!fs.length)return;
- fs.forEach(function(f){var rd=new FileReader();rd.onload=function(){try{imp(f.name.toLowerCase(),csv(rd.result),log)}catch(x){log.push("Could not read "+f.name)}
-  if(++done===fs.length){save();render();style();$("lo").textContent=log.join("\n");inp.value=""}};rd.readAsText(f)})};
+function rdText(f){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=function(){no(r.error)};r.readAsText(f)})}
+$("lf").onchange=function(e){var inp=e.target,fs=Array.prototype.slice.call(inp.files),log=[],jobs=[],ign=0,bar=$("lpr"),chain=Promise.resolve();
+ if(!fs.length)return;
+ function say(t){$("lo").textContent=t+(log.length?"\n\n"+log.join("\n"):"")}
+ bar.style.display="block";bar.value=3;say("Starting: "+fs.length+" file(s) selected…");
+ fs.forEach(function(f){chain=chain.then(function(){
+  if(/\.zip$/i.test(f.name)){
+   if(!window.JSZip){log.push("⚠ "+f.name+": the zip reader did not load (no internet?). Unzip it and select the CSV files instead.");return}
+   say("Opening "+f.name+"…");
+   return JSZip.loadAsync(f).then(function(z){
+    var all=Object.keys(z.files).filter(function(k){return/\.csv$/i.test(k)&&!z.files[k].dir}),
+     use=all.filter(function(k){return/(^|\/)(profile|positions|skills|education|certifications|languages)( \(\d+\))?\.csv$/i.test(k)});
+    ign+=all.length-use.length;
+    return use.reduce(function(p,k){return p.then(function(){return z.files[k].async("string").then(function(t){jobs.push({n:k.split("/").pop(),t:t})})})},Promise.resolve())
+   }).catch(function(){log.push("⚠ "+f.name+": could not open this zip file.")})
+  }
+  return rdText(f).then(function(t){jobs.push({n:f.name,t:t})}).catch(function(){log.push("⚠ Could not read "+f.name)})
+ })});
+ chain.then(function(){
+  var i=0;
+  function step(){if(i>=jobs.length)return;var j=jobs[i++];bar.value=10+Math.round(i/jobs.length*85);say("Reading "+j.n+" ("+i+" of "+jobs.length+")…");
+   try{imp(j.n.toLowerCase(),csv(j.t),log)}catch(x){log.push("⚠ Could not read "+j.n)}
+   return new Promise(function(ok){setTimeout(ok,80)}).then(step)}
+  return step()
+ }).then(function(){
+  if(!log.some(function(x){return x.indexOf("row(s) read")>-1}))log.push("⚠ No usable files found. Select Positions.csv, Skills.csv, Education.csv, Certifications.csv, Languages.csv or Profile.csv, or the LinkedIn .zip.");
+  if(ign)log.push("• "+ign+" other file(s) inside the zip were ignored (not used).");
+  var ch=log.filter(function(x){return/^(Added|Headline replaced|Summary replaced)/.test(x)}).length;
+  save();render();style();bar.value=100;
+  say(ch?"✔ Done: "+ch+" change(s) added to your CV. Check the result below.":"Done, but nothing new was added.");
+  inp.value=""}).catch(function(){say("⚠ Something went wrong while importing. Nothing was lost; try again.");inp.value=""})};
 var FN=["Figtree","Inter","Roboto","Lato","Open Sans","Poppins","Merriweather","Playfair Display","Georgia","Arial"],SERIF={"Merriweather":1,"Playfair Display":1,"Georgia":1};
 function stack(n){return'"'+n+'",'+(SERIF[n]?"Georgia,serif":"system-ui,sans-serif")}
 function photo(){return S.photo?'<div class="pw"><img class="ph'+(S.ps==="sq"?" sq":"")+'" src="'+S.photo+'" alt="Profile photo"><span class="ctl2 ui">'+bt("phs",0,0,"Round / square")+bt("rmph",0,0,"Remove")+'</span></div>':'<label class="ui ph0'+(S.ps==="sq"?" sq":"")+'" title="Add a photo"><b>📷</b>Add photo<input type="file" id="pf" accept="image/*" hidden></label>'}

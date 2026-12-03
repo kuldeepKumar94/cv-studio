@@ -2,8 +2,8 @@
 
 A single-file, in-browser CV builder. You edit directly on the CV page, pick a template and accent colour, and save the result as a PDF. No server and no account: everything stays in your browser.
 
-**Live page:** https://claude.ai/artifact/SKaupoHNLDghrMARyWcTyt
-**Last updated:** 2026-11-30
+**Live page:** https://claude.ai/artifact/UUWpS7jaVUUYwZ4YEinJWr
+**Last updated:** 2026-12-03
 
 ## How to run
 
@@ -71,14 +71,18 @@ Where it works: Check match and the chat run on the published page inside Claude
 
 ## Update the CV from LinkedIn
 
-LinkedIn does not allow other sites to read your profile, so the page imports your own LinkedIn data export instead.
+The easiest way is the PDF that LinkedIn makes of your profile.
 
-1. On LinkedIn: Settings & Privacy, Data privacy, Get a copy of your data. Tick Positions, Skills, Education, Certifications, Languages and Profile (or the full archive) and request it. LinkedIn emails you a download link.
-2. Unzip the download.
-3. In CV Studio click **Import LinkedIn** and select the CSV files (several at once is fine).
-4. Read the list of what was added. New jobs, skills, education, certifications and languages are added; anything already on the CV (matched by company, school or name) is skipped, and nothing you wrote is overwritten.
-5. To replace the headline and summary with the LinkedIn ones, tick the box before selecting `Profile.csv`.
+1. On LinkedIn open your own profile, then More, then Save to PDF.
+2. In CV Studio click **Import LinkedIn**, then **Choose LinkedIn PDF** and pick that file. It is read inside your browser and is not uploaded anywhere.
+3. A progress bar and a running list show what was found and what was added, skipped or not recognised.
+4. New jobs, education, certifications, languages, top skills and links are added. Anything already on the CV (matched by company, school or name) is skipped, and nothing you wrote is overwritten.
+5. To replace the headline and summary with the LinkedIn ones, tick the box before choosing the PDF.
 6. Check the result and move any new job into place with the up and down buttons.
+
+If the result looks wrong, open "Text read from the PDF (for troubleshooting)" under the progress bar. It shows what the page read from each column, which makes the problem easy to find.
+
+**Alternative:** LinkedIn's full data export. Open "Prefer LinkedIn's full data export instead?" in the same panel and choose the `.zip` as it is, or the CSV files (Positions, Skills, Education, Certifications, Languages, Profile). Get it from Settings & Privacy, Data privacy, Get a copy of your data.
 
 Imported text comes from your own profile. Review it before sending the CV.
 
@@ -114,25 +118,42 @@ flowchart LR
 | # | Milestone | Status | Notes |
 |---|-----------|--------|-------|
 | M1 | Form-based CV Studio (editor on the left, preview on the right, checks panel) | Done | Original version |
-| M2 | Inline editing on the CV, formatting toolbar, Add Entry buttons | Done | Redesigned 2026-11-30 |
-| M3 | Templates (Classic, Modern, Minimal), accent colours, PDF output | Done | Print layout not yet checked on a real A4 PDF |
-| M4 | Editable, extendable links and contact details; AI-era headline and summary | Done | 2026-11-30. Old saved data is migrated automatically |
+| M2 | Inline editing on the CV, formatting toolbar, Add Entry buttons | Done | |
+| M3 | Templates (Classic, Modern, Minimal), accent colours, PDF output | Done | |
+| M4 | Editable, extendable links and contact details; AI-era headline and summary | Done | Old saved data is migrated automatically |
 | M5 | Replace the `[Add a measurable result]` placeholders with real numbers | To do | Content task, needs your input (Atlas Copco, Amadeus, OPENLANE) |
-| M6 | Check the PDF on A4 (page breaks, link clicks, all three templates) | In progress | Page count verified: 2 pages in all three templates. Link clicks in the PDF still to check by hand |
+| M6 | Check the PDF on A4 | In progress | One page verified for all templates in compact mode. Still to check by hand: link clicks in the saved PDF and your browser's header and footer setting |
 | M7 | Save and load a backup as a `.json` file instead of copy and paste | To do | |
 | M8 | Dutch and French versions of the CV | Idea | You are working on B2 Dutch and A2 French |
 | M9 | A plain ATS-friendly template (single column, no colour) | Idea | |
 | M10 | Move to a React + TypeScript project with tests, deployed from git | Idea | See the backlog in `AGENTS.md` |
-| M15 | Add section dropdown (Projects, Volunteering, etc.) and Belgium template | Done | 2026-11-30 |
-| M14 | Tailor to job: match score, gaps, suggested rewording with Apply, chat | Done | 2026-11-30. Tested with a stand-in for Claude; try it live |
-| M13 | Font pickers and a photo slot in the header | Done | 2026-11-30 |
-| M12 | Import from LinkedIn data export (CSV files) | Done | 2026-11-30. Tested with sample files; try it with your real export |
 | M11 | Bring back the checks panel (typos, duplicate skills, placeholders) in the inline editor | To do | It existed in M1 and was dropped in M2 |
+| M12 | Import from LinkedIn data export (CSV files) | Done | Tested with sample files; try it with your real export |
+| M13 | Font pickers (heading and body) and a photo slot in the header | Done | |
+| M14 | Tailor to job: match score, gaps, suggested rewording with Apply, chat | Done | Tested with a stand-in for Claude; try it live inside Claude |
+| M15 | Add section dropdown (Projects, Volunteering, etc.) and Belgium template | Done | |
+| M17 | Import from the LinkedIn PDF (More, Save to PDF) with progress and a troubleshooting view | Done | Tested with a PDF that imitates LinkedIn's two-column layout; try it with your real PDF |
+| M16 | Europass-style template, if wanted | Idea | The Belgium template is a flag-colour style, not an official format |
 
 Status values: Done, In progress, To do, Idea. Update the table whenever a milestone changes.
 
+## Handoff for the next session
+
+Use this when starting a fresh chat or project.
+
+- **Where things are:** the app is one file, `index.html`. Published copies: https://claude.ai/artifact/UUWpS7jaVUUYwZ4YEinJWr (original link) and https://claude.ai/artifact/SKaupoHNLDghrMARyWcTyt (same content). Repo: https://github.com/kuldeepKumar94/cv-studio.
+- **Read first:** `AGENTS.md` for the rules (never invent facts, keep print on A4 with floats not grid, plain English) and the backlog.
+- **State model:** one object `S` saved in localStorage under `cvstudio2-kuldeep`. Fields: `name`, `headline`, `summary`, `ct` (contact and links), `jobs` (title `t`, employer `e`, dates `d`, place `p`, bullets `b`), `sk` (skill groups `g` and `i`), `lang`, `certs`, `edu`, `interests`, `xs` (extra sections), `photo`, `tpl`, `acc`, `fh`, `fb`, `pg`.
+- **Not testable outside Claude:** Tailor to job (Check match and chat) needs the Claude connection of the published page. Elsewhere only "Show prompt to copy" works.
+- **Open decisions:** whether to rebuild as React and TypeScript (M10), whether to add Europass (M16), and the checks panel (M11).
+- **Content to finish yourself:** the three `[Add a measurable result]` placeholders, and a check of every AI-related claim in the headline and summary.
+- **Pushing to GitHub:** Claude cannot push to your repo. Copy the files into your local `cv-studio` folder, then run `git add`, `git commit` and `git push`.
+
 ## Changelog
 
+- **2026-12-01**: LinkedIn import now takes the LinkedIn PDF (More, Save to PDF) as the main route, with the data export (.zip or CSV) as an alternative.
+- **2026-12-01**: LinkedIn import now shows progress and a per-file report, accepts the `.zip` directly, and explains unrecognised files.
+- **2026-12-01**: Final version of this session: milestones renumbered, handoff section added.
 - **2026-11-30**: Added extra sections (Add section dropdown) and the Belgium template; empty list items no longer print.
 - **2026-11-30**: Added Tailor to job (job description check, suggestions you can apply, chat, copyable prompt).
 - **2026-11-30**: Added font pickers (heading and body) and a profile photo.
@@ -152,6 +173,10 @@ Status values: Done, In progress, To do, Idea. Update the table whenever a miles
 
 ## Known limits
 
+- The PDF import reads the two-column layout of LinkedIn's Save to PDF. I could only test it with a PDF that imitates that layout, so a real PDF may need a small parser fix. Jobs at a company with several roles can pick up the wrong company name; check them. Wrapped certification names are joined by a simple rule.
+- The PDF reader and the zip reader load from cdnjs the first time the page loads, so an internet connection is needed for imports.
+- Reading a LinkedIn `.zip` needs an internet connection the first time the page loads (the zip reader comes from cdnjs). Offline, unzip the download and select the CSV files instead.
+- LinkedIn file names such as `Positions (1).csv` are accepted. Files with unexpected column names are skipped with a message that shows the columns it found.
 - The page runs in the browser only, so it cannot save a file directly. PDF output goes through the print dialog.
 - The page loads the Figtree font from Google Fonts and falls back to the system font when offline.
 - Bold, italic and links are stored as simple HTML inside each field.
